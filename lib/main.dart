@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:device_preview/device_preview.dart'; // Tambahkan import ini
+
 import 'services/auth_service.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/home/home_screen.dart';
@@ -12,14 +14,28 @@ void main() {
       statusBarIconBrightness: Brightness.light,
     ),
   );
-  runApp(const MyApp());
+  
+  // Bungkus MyApp dengan DevicePreview
+  runApp(
+    DevicePreview(
+      enabled: true, // aktifkan preview
+      builder: (context) => const MyApp(), // aplikasi utama
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+  
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      // Konfigurasi tambahan untuk DevicePreview
+      useInheritedMediaQuery: true, 
+      builder: DevicePreview.appBuilder,
+      locale: DevicePreview.locale(context),
+      
+      // Konfigurasi asli aplikasi Anda
       title: 'Sewa Mobil',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
